@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Blessing</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0b0d17;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        #message {
+            display: none;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 10px #ff00ea, 0 0 20px #ff00ea;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #00d4ff;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff00ea, #00d4ff);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 234, 0.6);
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.9);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn" id="tapMe">Tap for a Surprise! 🎇</button>
+
+    <div id="message">
+        <h1>Happy New Year! 🎆</h1>
+        <p>May this Year be full of <b>Blessings</b><br>and <b>Divine Health</b>!</p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('tapMe');
+        const msg = document.getElementById('message');
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            msg.style.display = 'block';
+            document.body.style.backgroundColor = '#1a0b2e';
+            
+            // Simple colorful background flicker effect
+            setInterval(() => {
+                const colors = ['#1a0b2e', '#0b1a2e', '#1e0b1a', '#0b1e15'];
+                document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
